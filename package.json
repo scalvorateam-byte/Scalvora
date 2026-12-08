@@ -1,0 +1,11 @@
+{
+  "name": "scalvora-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/generate.mjs && node scripts/build.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/check-routes.mjs dist"
+  }
+}

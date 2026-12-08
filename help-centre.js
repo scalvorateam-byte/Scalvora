@@ -1,8 +1,9 @@
 (() => {
   if (document.getElementById('hc-widget')) return;
 
-  const servicePrefix = window.location.pathname.includes('/services/') ? '' : 'services/';
-  const homePrefix = window.location.pathname.includes('/services/') ? '../index.html' : 'index.html';
+  const scriptBase = document.currentScript ? new URL('.', document.currentScript.src) : new URL('/', window.location.href);
+  const servicePrefix = new URL('services/', scriptBase).href;
+  const homePrefix = new URL('index.html', scriptBase).href;
   const questions = [
     { category: 'Getting started', q: 'Which marketplaces can you help me sell on?', a: 'Our current service pages cover seller setup and support for Amazon and Flipkart, with onboarding guidance also describing Meesho and Myntra. Tell us which platform you are considering so we can discuss the right scope for your products.', keywords: 'amazon flipkart meesho myntra platform channel sell register', link: 'seller-account-setup.html' },
     { category: 'Getting started', q: 'What do I need to open a seller account?', a: 'Requirements vary by marketplace and category. You will generally need business and contact details, tax information where applicable, bank details, and product information. We can help you prepare a platform-specific checklist before registration.', keywords: 'documents gst pan bank registration verification setup account', link: 'seller-account-setup.html' },
